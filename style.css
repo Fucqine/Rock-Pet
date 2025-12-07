@@ -1,0 +1,109 @@
+/* General body styling */
+body {
+    font-family: monospace;
+    background: black;
+    text-align: center;
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Center container for the rock */
+#center-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Rock container, adds wiggle effect on click */
+#rock-container {
+    display: inline-block;
+    padding: 20px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+    color: black;
+}
+
+/* Wiggle animation on click */
+#rock-container.wiggle {
+    transform: rotate(2deg) translateX(3px);
+}
+
+/* Wrapper around the rock */
+#rock-wrapper {
+    position: relative;
+    display: inline-block;
+    animation: rockSway 5s ease-in-out infinite;
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+    pointer-events: auto;
+}
+
+/* Gentle swaying animation */
+@keyframes rockSway {
+    0% { transform: translateX(0); }
+    50% { transform: translateX(5px); }
+    100% { transform: translateX(0); }
+}
+
+/* Image of the rock */
+#rock-img {
+    width: 300px;
+    display: block;
+    user-select: none;
+}
+
+/* The face of the rock, remains constant except for blinking */
+#rock-face {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 40px;
+    font-family: monospace;
+    pointer-events: none;
+    user-select: none;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* The message text */
+#message {
+    margin-top: 20px;
+    font-family: 'VT323';
+    font-size: 30px;
+    color: green;
+    white-space: pre-wrap;
+}
+
+/* Vibration effect */
+@keyframes vibration {
+    0% { transform: translateX(0); }
+    20% { transform: translateX(2px); }
+    40% { transform: translateX(-2px); }
+    60% { transform: translateX(2px); }
+    80% { transform: translateX(-2px); }
+    100% { transform: translateX(0); }
+}
+
+/* Apply the vibration effect */
+#rock-container.vibrate {
+    animation: vibration 1s ease-in-out;
+}
+
+/* Footer styling */
+#footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.7); /* Semi-transparent black background */
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-family: 'VT323', monospace;
+    font-size: 20px;
+    letter-spacing: 2px;
+}
+
